@@ -1,0 +1,33 @@
+@startuml
+start
+
+:Selecionar sessão;
+
+if (Sessão existe?) then (não)
+    :Exibir erro: sessão não encontrada;
+    stop
+endif
+
+if (Ingressos esgotados?) then (sim)
+    :Exibir erro: sessão esgotada;
+    stop
+endif
+
+:Informar tipo de ingresso (inteira/meia);
+
+if (Tipo válido?) then (não)
+    :Exibir erro: tipo inválido;
+    stop
+endif
+
+if (Tipo == meia?) then (sim)
+    :Calcular valor = preço / 2;
+else (não)
+    :Valor = preço cheio;
+endif
+
+:Registrar ingresso no banco de dados;
+:Exibir confirmação com valor cobrado;
+
+stop
+@enduml

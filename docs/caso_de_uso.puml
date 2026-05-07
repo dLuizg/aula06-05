@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+
+actor "Funcionário" as Func
+actor "Espectador" as Esp
+
+rectangle "Sistema de Venda de Ingressos" {
+    usecase "Cadastrar Cinema" as UC1
+    usecase "Listar Cinemas" as UC2
+    usecase "Cadastrar Filme" as UC3
+    usecase "Listar Filmes" as UC4
+    usecase "Criar Sessão" as UC5
+    usecase "Listar Sessões" as UC6
+    usecase "Vender Ingresso" as UC7
+    usecase "Consultar Vendas por Sessão" as UC8
+    usecase "Consultar Vendas por Cinema" as UC9
+}
+
+Func --> UC1
+Func --> UC2
+Func --> UC3
+Func --> UC4
+Func --> UC5
+Func --> UC6
+Func --> UC7
+Func --> UC8
+Func --> UC9
+
+Esp --> UC4
+Esp --> UC6
+@enduml

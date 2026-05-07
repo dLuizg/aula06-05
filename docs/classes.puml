@@ -1,0 +1,37 @@
+@startuml
+class Cinema {
+    + id: int
+    + nome: str
+    + cidade: str
+    + estado: str
+    + capacidade: int
+}
+
+class Filme {
+    + id: int
+    + titulo: str
+    + duracao: int
+    + genero: str
+    + classificacao: str
+}
+
+class Sessao {
+    + id: int
+    + cinema_id: int
+    + filme_id: int
+    + data: str
+    + horario: str
+    + preco_ingresso: float
+}
+
+class Ingresso {
+    + id: int
+    + sessao_id: int
+    + tipo: str
+    + valor_pago: float
+}
+
+Cinema "1" -- "0..*" Sessao : realiza
+Filme "1" -- "0..*" Sessao : exibido em
+Sessao "1" -- "0..*" Ingresso : gera
+@enduml

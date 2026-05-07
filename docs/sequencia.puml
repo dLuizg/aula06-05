@@ -1,0 +1,25 @@
+@startuml
+actor Funcionario
+participant CinemaView
+participant IngressoController
+participant IngressoService
+participant IngressoRepository
+
+Funcionario -> CinemaView: solicita_venda_ingresso()
+CinemaView -> IngressoController: request_vender(sessao_id, tipo)
+IngressoController -> IngressoService: vender_ingresso(sessao_id, tipo)
+IngressoService -> IngressoRepository: contar_por_sessao(sessao_id)
+IngressoRepository --> IngressoService: quantidade vendida
+
+alt Ingressos disponíveis e tipo válido
+    IngressoService -> IngressoRepository: salvar(ingresso)
+    IngressoRepository --> IngressoService: ok
+    IngressoService --> IngressoController: ok
+    IngressoController --> CinemaView: {"mensagem": "Ingresso vendido com sucesso!"}
+    CinemaView --> Funcionario: exibe mensagem
+else Sessão esgotada ou tipo inválido
+    IngressoService --> IngressoController: ValueError
+    IngressoController --> CinemaView: {"erro": "..."}
+    CinemaView --> Funcionario: exibe erro
+end
+@enduml
